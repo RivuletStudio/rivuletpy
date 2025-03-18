@@ -2,7 +2,6 @@ import math
 from tqdm import tqdm
 import numpy as np
 import skfmm
-import msfm
 from scipy.interpolate import RegularGridInterpolator
 from scipy.ndimage.morphology import binary_dilation
 from skimage.morphology import skeletonize_3d
@@ -141,6 +140,10 @@ class R2Tracer(Tracer):
 
         # # Fast Marching
         if self._quality:
+
+            # only import msfm if quality = True
+            import msfm
+            
             # if not self._silent: print('--MSFM...')
             self._t = msfm.run(speed, self._bimg.copy().astype(
                 'int64'), self._soma.centroid, True, True)
